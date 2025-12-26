@@ -21,6 +21,7 @@ import { BgFileSystem } from './bg-file-system/bg-file-system';
 import { BgConfigLangage } from './bg-config-langage/bg-config-langage';
 import { BgGenerateWordsIA } from './bg-generate-words-ia/bg-generate-words-ia';
 import { BgGenerateImage } from './bg-generate-image/bg-generate-image';
+import { BgPredefinedLists } from './bg-predefined-lists/bg-predefined-lists';
 
 interface MenuItem {
   id: string;
@@ -43,6 +44,7 @@ interface MenuItem {
     BgGenerateImage,
     OpenRouterListModels,
     OpenRouterChatJson,
+    BgPredefinedLists,
   ],
   templateUrl: './word-stuffing-root.html',
   styleUrl: './word-stuffing-root.css',
@@ -88,6 +90,7 @@ export class WordStuffingRoot {
     this.biLangageWordsArray.push(...this.biLangageWordsArrayLocal);
     this.isLoading = false;
     this.menuItems.push({ id: 'inputManuel', label: 'New Word' });
+    this.menuItems.push({ id: 'predefinedLists', label: 'Predefined Lists' });
     this.menuItems.push({ id: 'keyOpenRouter', label: 'Key Open Router' });
     this.menuItems.push({ id: 'fileSystem', label: 'File' });
     this.menuItems.push({ id: 'googleDrive', label: 'Google Drive' });
