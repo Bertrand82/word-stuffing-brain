@@ -73,6 +73,10 @@
       <button (click)="speak()">🔊</button>
       <button (click)="addWord()">add word</button>
     </div>
+    <div *ngIf="isComponentVisible('predefinedLists')" class="unit">
+      <span class="unit-title">Predefined Lists :</span>
+      <app-bg-predefined-lists (wordsChange)="onWordsArrayChanged($event)" />
+    </div>
     <div *ngIf="isComponentVisible('generateImage')" class="unit">
         <bg-generate-image></bg-generate-image>
 

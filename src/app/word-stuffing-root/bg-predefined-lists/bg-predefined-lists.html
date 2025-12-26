@@ -1,0 +1,30 @@
+<div class="predefined-lists-container">
+  <h3>Listes de mots prédéfinies / Predefined Word Lists</h3>
+  
+  <div class="lists-grid">
+    <div 
+      *ngFor="let list of predefinedLists" 
+      class="list-card"
+      [class.selected]="selectedList?.id === list.id"
+      (click)="selectList(list)"
+    >
+      <h4>{{ list.title }}</h4>
+      <p>{{ list.description }}</p>
+      <p class="word-count">{{ list.words.length }} mots</p>
+    </div>
+  </div>
+
+  <div *ngIf="selectedList" class="selected-list-actions">
+    <button class="load-button" (click)="loadList()">
+      Charger la liste / Load List
+    </button>
+    <div class="selected-list-preview">
+      <h4>Aperçu / Preview:</h4>
+      <ul>
+        <li *ngFor="let word of selectedList.words">
+          {{ word.langageCible }} : {{ word.langageTraduction }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
